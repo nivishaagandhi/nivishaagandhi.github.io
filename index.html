@@ -1331,9 +1331,72 @@ html body #me form.sg label.yesl input{margin:0!important}
 
 
 
+<style id="aboutCss">
+#about h2,#about h3,#about h2 *,#about h3 *{text-transform:none!important}
+body:has(#about.on) h2.synhead,body:has(#about.on) section.dark.end{display:none!important}
+#about .ab{max-width:780px;margin:0 auto;padding:12px 18px 60px;text-align:center;color:#331526}
+#about section{margin:0 0 56px;padding:0;min-height:0}
+#about p{font-size:1.12rem;line-height:1.75;max-width:34em;margin:0 auto 14px;text-align:center}
+#about h2{font-size:clamp(2.3rem,6.4vw,4.2rem);line-height:1.08;margin:0 0 26px;color:#331526;text-align:center}
+#about h2 em{color:#9c145c}
+#about h3{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.2;margin:0 0 16px;text-align:center}
+#about .ab-hero{position:relative;padding-top:56px;isolation:isolate}
+#about .ab-arch{position:absolute;z-index:-1;top:8px;width:110px;height:170px;border-radius:99px 99px 14px 14px}
+#about .a1{left:-6px;background:#fde3ef;rotate:-9deg}#about .a2{right:-6px;top:150px;background:#f0e7fb;rotate:8deg}
+#about .ab-big{font-size:clamp(1.35rem,3vw,1.75rem);line-height:1.5}
+#about .ab-pill{display:inline-block;background:#e3f0e8;color:#0b6248;border-radius:28px;padding:14px 26px;margin-top:12px;font-weight:600}
+#about .ab-source{position:relative;overflow:hidden;isolation:isolate;background:#fde3ef;border-radius:220px 220px 24px 24px;padding:120px 26px 34px}
+#about .ab-sun{position:absolute;z-index:-1;left:50%;top:-60px;translate:-50% 0;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffd27d 0,#ffd27d80 35%,#ffd27d00 70%);animation:abGlow 6s ease-in-out infinite}
+@keyframes abGlow{50%{scale:1.3;opacity:.7}}
+#about .ab-kick{font-style:italic;color:#9c145c;margin-bottom:6px}
+#about .ab-trio{font-weight:700;color:#7a3fc0}
+#about .ab-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 24px;padding:0}
+#about .ab-chips li{color:#fff;border-radius:99px;padding:11px 22px;font-weight:700;rotate:var(--r);transition:rotate .25s,scale .25s}
+#about .ab-chips li:hover{rotate:0deg;scale:1.08}
+#about .ab-end{background:#7a3fc0;color:#fff;border-radius:24px 24px 220px 220px;padding:44px 26px 76px;margin-bottom:0}
+#about .ab-end h3,#about .ab-end p{color:#fff}
+#about .ab-go{font:inherit;font-weight:700;cursor:pointer;background:#fff7ee;color:#331526;border:0;border-radius:99px;padding:14px 34px;margin-top:8px}
+#about .ab-go:focus-visible{outline:3px solid #ffd27d;outline-offset:3px}
+@media(max-width:600px){#about .ab-arch{width:56px;height:86px;top:-4px}#about .a2{display:none}#about .ab-source{border-radius:140px 140px 20px 20px;padding:90px 18px 28px}#about .ab-end{border-radius:20px 20px 140px 140px}}
+@media(prefers-reduced-motion:reduce){#about .ab-sun{animation:none}#about .ab-chips li{transition:none}}
+</style>
 <script id="aboutTab">{
 const view=document.createElement('div');view.id='about';view.className='view';
-view.innerHTML='<section style="min-height:55vh;text-align:center;padding-top:80px"><h2><span class="en">About Me</span><span class="de">Über mich</span></h2><p style="font-size:1.3rem;text-align:center"><span class="en">Coming soon.</span><span class="de">Bald verfügbar.</span></p></section>';
+view.innerHTML=`<div class="ab">
+<section class="ab-hero">
+<i class="ab-arch a1" aria-hidden="true"></i><i class="ab-arch a2" aria-hidden="true"></i>
+<h2><span class="en">So, you’re the<br>curious kind. <em>Good.</em></span><span class="de">Du bist also<br>neugierig. <em>Gut so.</em></span></h2>
+<p class="ab-big"><span class="en">I’m Nivisha. <b>Delhi raised me.<br>Munich is testing me.</b></span><span class="de">Ich bin Nivisha. <b>Delhi hat mich großgezogen.<br>München stellt mich auf die Probe.</b></span></p>
+<p><span class="en">I’m in the middle of my story, and honestly, it’s getting better.</span><span class="de">Ich bin mitten in meiner Geschichte, und ehrlich gesagt wird sie gerade immer besser.</span></p>
+<p class="ab-pill"><span class="en">I’m an AI engineer and consultant who would absolutely love talking to you about matcha.</span><span class="de">Ich bin AI-Ingenieurin und Beraterin und würde wirklich liebend gern mit dir über Matcha reden.</span></p>
+</section>
+<section class="ab-source">
+<i class="ab-sun" aria-hidden="true"></i>
+<p class="ab-kick"><span class="en">Here’s what I’m always chasing</span><span class="de">Wonach ich immer suche</span></p>
+<h3><span class="en">Feeling connected to the source.</span><span class="de">Mit der Quelle verbunden sein.</span></h3>
+<p><span class="en">Something bigger than me, where joy comes easily.</span><span class="de">Etwas Größeres als ich, wo Freude ganz leicht kommt.</span></p>
+<p><span class="en">And it’s <b>so easy to fall out.</b> Life gets loud. Sometimes even spirituality gets loud, and I need to close the book and just live.</span><span class="de">Und man fällt <b>so leicht heraus.</b> Das Leben wird laut. Manchmal wird sogar Spiritualität laut, und ich muss das Buch zuklappen und einfach leben.</span></p>
+<p><span class="en">And you can come to it in your own way. It’s simply <b>coming back to feeling good</b>, as lightly as you like.</span><span class="de">Und du darfst auf deine eigene Art dorthin finden. Es geht einfach darum, <b>wieder zum guten Gefühl zurückzufinden</b>, so leicht, wie du magst.</span></p>
+</section>
+<section>
+<h3><span class="en">That’s the space I’m building.</span><span class="de">Genau diesen Raum baue ich.</span></h3>
+<p><span class="en">Every now and then we meet, recharge each other, and head back into our lives a little fuller. We’ll find each other online, then meet for real: video calls, meetups, and a few things I’m not telling you about. <em>Yet.</em></span><span class="de">Ab und zu treffen wir uns, laden uns gegenseitig auf und gehen ein bisschen erfüllter zurück in unser Leben. Wir finden uns online und treffen uns dann richtig: Videocalls, Meetups und ein paar Dinge, die ich dir nicht verrate. <em>Noch nicht.</em></span></p>
+<p><span class="en">Come to learn. Teach something if you feel like it. Or just sit with your drink and listen. <b>No pressure, ever.</b></span><span class="de">Komm, um zu lernen. Bring anderen etwas bei, wenn du Lust hast. Oder sitz einfach mit deinem Getränk da und hör zu. <b>Niemals Druck.</b></span></p>
+<p class="ab-trio"><span class="en">No particular degree. No perfect morning routine. No pretending.</span><span class="de">Kein bestimmter Abschluss. Keine perfekte Morgenroutine. Kein Verstellen.</span></p>
+</section>
+<section>
+<h3><span class="en">On the table</span><span class="de">Auf dem Tisch</span></h3>
+<ul class="ab-chips"><li style="background:#0b6248;--r:-3deg"><span class="en">Matcha</span><span class="de">Matcha</span></li><li style="background:#9c145c;--r:2deg"><span class="en">Money</span><span class="de">Money</span></li><li style="background:#7a3fc0;--r:-1deg"><span class="en">Mindset</span><span class="de">Mindset</span></li><li style="background:#331526;--r:3deg"><span class="en">Work</span><span class="de">Work</span></li><li style="background:#c2410c;--r:-2deg"><span class="en">Joy</span><span class="de">Joy</span></li><li style="background:#0b6248;--r:1deg"><span class="en">Tiny experiments</span><span class="de">Winzige Experimente</span></li></ul>
+<p><span class="en">A little of everything. We don’t have to go deep to get something good.</span><span class="de">Von allem ein bisschen. Wir müssen nicht tief graben, um etwas Gutes mitzunehmen.</span></p>
+<p><span class="en">We’ll try things, cheer each other on and laugh a lot, because fun matters most. Then we’ll go back to our real lives, hopefully a little lighter.</span><span class="de">Wir probieren Dinge aus, feuern uns gegenseitig an und lachen viel, denn Spaß ist am wichtigsten. Dann gehen wir zurück in unser echtes Leben, hoffentlich ein bisschen leichter.</span></p>
+</section>
+<section class="ab-end">
+<p><span class="en">Stay for one. Stay for all.<br>Just don’t be a stranger.</span><span class="de">Bleib für eins. Bleib für alles.<br>Nur sei kein Fremder.</span></p>
+<h3><span class="en">Come on in. We’re only just getting started, baby.</span><span class="de">Komm rein. Wir fangen gerade erst an, Baby.</span></h3>
+<button type="button" class="ab-go"><span class="en">Count me in</span><span class="de">Ich bin dabei</span></button>
+</section>
+</div>`;
+view.querySelector('.ab-go').onclick=()=>{document.querySelector('[data-v="me"]').click();scrollTo(0,0)};
 document.getElementById('pro').before(view);
 }</script>
 <!--P2START--><style>
