@@ -116,7 +116,7 @@ html[lang=en] #cards .card>.en,html[lang=de] #cards .card>.de{display:block}
 :root:not([data-theme=light]) a:not(.btn):not(.soma){color:var(--ink);text-decoration-color:var(--a)}:root:not([data-theme=light]) .down b{background:var(--a);color:#fff}
 </style></head><body>
 <header><b class="big" style="margin:0">Nivisha Gandhi</b>
-<nav class="row" style="margin:0"><button data-v="about" aria-pressed="true"><span class="en">About Me</span><span class="de">Über mich</span></button><button data-v="pro" aria-pressed="false"><span class="en">Professional</span><span class="de">Beruflich</span></button><button data-v="me" aria-pressed="false"><span class="en">Personal</span><span class="de">Persönlich</span></button><button data-v="res" aria-pressed="false"><span class="en">Resources</span><span class="de">Ressourcen</span></button></nav>
+<nav class="row" style="margin:0"><button data-v="about" aria-pressed="false"><span class="en">About Me</span><span class="de">Über mich</span></button><button data-v="pro" aria-pressed="true"><span class="en">Professional</span><span class="de">Beruflich</span></button><button data-v="me" aria-pressed="false"><span class="en">Personal</span><span class="de">Persönlich</span></button><button data-v="res" aria-pressed="false"><span class="en">Resources</span><span class="de">Ressourcen</span></button></nav>
 <div class="row" style="margin:0"><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nivishaagandhi">LinkedIn</a><button id="lang">DE / EN</button><button id="theme" aria-label="Light or dark">◐</button></div></header>
 <main>
 <div id="pro" class="view on">
@@ -1332,11 +1332,9 @@ html body #me form.sg label.yesl input{margin:0!important}
 
 
 <script id="aboutTab">{
-const pro=document.getElementById('pro'),view=document.createElement('div');view.id='about';view.className='view on';pro.before(view);
-const parts=[pro.querySelector('section.think'),pro.querySelector('#say')?.closest('section'),pro.querySelector('.net')];
-new Set(parts.filter(Boolean)).forEach(s=>{view.append(s);s.classList.add('in')});
-pro.classList.remove('on');
-const nudge=()=>[60,400,1200].forEach(t=>setTimeout(()=>dispatchEvent(new Event('scroll')),t));nudge();document.querySelector('header [data-v=about]').addEventListener('click',nudge);
+const view=document.createElement('div');view.id='about';view.className='view';
+view.innerHTML='<section style="min-height:55vh;text-align:center;padding-top:80px"><h2><span class="en">About Me</span><span class="de">Über mich</span></h2><p style="font-size:1.3rem;text-align:center"><span class="en">Coming soon.</span><span class="de">Bald verfügbar.</span></p></section>';
+document.getElementById('pro').before(view);
 }</script>
 <!--P2START--><style>
 #me>*:not(:first-child):not(.p2){display:none!important}
