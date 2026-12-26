@@ -1,6 +1,6 @@
-# Nivisha Gandhi · Portfolio
+# Nivishaa Gandhi · Portfolio
 
-Personal website of Nivisha Gandhi, AI Solutions Consultant in Munich.
+Personal website of Nivishaa Gandhi, AI Solutions Consultant in Munich.
 
 **[View the live site](https://nivishaagandhi.github.io/)**
 
