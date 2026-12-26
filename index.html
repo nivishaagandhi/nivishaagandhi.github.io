@@ -116,7 +116,7 @@ html[lang=en] #cards .card>.en,html[lang=de] #cards .card>.de{display:block}
 :root:not([data-theme=light]) a:not(.btn):not(.soma){color:var(--ink);text-decoration-color:var(--a)}:root:not([data-theme=light]) .down b{background:var(--a);color:#fff}
 </style></head><body>
 <header><b class="big" style="margin:0">Nivisha Gandhi</b>
-<nav class="row" style="margin:0"><button data-v="pro" aria-pressed="true"><span class="en">Professional</span><span class="de">Beruflich</span></button><button data-v="me" aria-pressed="false"><span class="en">Personal</span><span class="de">Persönlich</span></button><button data-v="res" aria-pressed="false"><span class="en">Resources</span><span class="de">Ressourcen</span></button></nav>
+<nav class="row" style="margin:0"><button data-v="about" aria-pressed="true"><span class="en">About Me</span><span class="de">Über mich</span></button><button data-v="pro" aria-pressed="false"><span class="en">Professional</span><span class="de">Beruflich</span></button><button data-v="me" aria-pressed="false"><span class="en">Personal</span><span class="de">Persönlich</span></button><button data-v="res" aria-pressed="false"><span class="en">Resources</span><span class="de">Ressourcen</span></button></nav>
 <div class="row" style="margin:0"><a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nivishaagandhi">LinkedIn</a><button id="lang">DE / EN</button><button id="theme" aria-label="Light or dark">◐</button></div></header>
 <main>
 <div id="pro" class="view on">
@@ -203,7 +203,7 @@ const r=trace.getBoundingClientRect(),y=Math.max(0,Math.min(r.height,innerHeight
 addEventListener('scroll',move,{passive:true});addEventListener('resize',draw);new ResizeObserver(draw).observe(trace);
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});$('.rv').forEach(e=>io.observe(e));
 const go=f=>document.startViewTransition&&!calm?document.startViewTransition(f):f();
-$('[data-v]').forEach(b=>b.onclick=()=>go(()=>{root.dataset.theme=b.dataset.v==='pro'?'light':'dark';theme.hidden=b.dataset.v==='pro';setTimeout(fadeName,50);press($('[data-v]'),b);$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));scrollTo({top:0,behavior:'instant'})}));
+$('[data-v]').forEach(b=>b.onclick=()=>go(()=>{const lit=b.dataset.v==='pro'||b.dataset.v==='about';root.dataset.theme=lit?'light':'dark';theme.hidden=lit;setTimeout(fadeName,50);press($('[data-v]'),b);$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));scrollTo({top:0,behavior:'instant'})}));
 $('[data-f]').forEach(b=>b.onclick=()=>go(()=>{press($('[data-f]'),b);$('#cards>*').forEach(c=>c.hidden=b.dataset.f&&c.dataset.t!==b.dataset.f)}));
 $('#slots>button').forEach(b=>b.onclick=()=>press($('#slots>button'),b));
 lang.onclick=()=>go(()=>{root.lang=root.lang==='en'?'de':'en';move()});
@@ -932,7 +932,7 @@ const end=document.querySelector('.end'),form=document.querySelector('#f')?.clos
 if(end&&form){end.after(form);form.querySelector('form').insertAdjacentHTML('beforebegin',`<p>${L('Prefer a call? Suggest a time in your message.','Lieber telefonieren? Schlag in deiner Nachricht eine Zeit vor.')}</p>`);
 const legal=document.createElement('p');legal.className='legal2';legal.textContent='';form.after(legal)}
 dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}</script>
-<style>#pro .facts{display:none!important}
+<style>:is(#pro,#about) .facts{display:none!important}
 .help{max-width:1080px;margin:0 auto;padding:56px 24px 24px;text-align:center}
 .help h2{margin:0 0 30px;color:#4b2d6b}
 .help .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:left}@media(max-width:800px){.help .cards3{grid-template-columns:1fr}}
@@ -1316,8 +1316,8 @@ header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 
 header>b{grid-column:1;grid-row:1;font-size:clamp(1.05rem,5.2vw,1.35rem)!important;white-space:nowrap;margin:0!important}
 header>div.row{grid-column:2;grid-row:1;margin:0!important;gap:6px!important;flex-wrap:nowrap!important}
 header>div.row>*{font-size:.78rem!important;padding:5px 10px!important;white-space:nowrap}
-header>nav.row{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px!important;margin:0!important;padding:3px;border:1.5px solid var(--ln);border-radius:99px}
-header>nav.row button{border:0!important;width:100%;padding:8px 2px!important;font-size:.9rem!important;text-align:center;white-space:nowrap;transform:none!important}
+header>nav.row{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:repeat(4,auto);gap:2px!important;margin:0!important;padding:3px;border:1.5px solid var(--ln);border-radius:99px}
+header>nav.row button{border:0!important;width:100%;padding:8px 2px!important;font-size:clamp(.72rem,3.4vw,.9rem)!important;text-align:center;white-space:nowrap;transform:none!important}
 body.dusk header>nav.row{border-color:#ffffff33!important}
 header>b{opacity:1!important;visibility:visible!important}
 header>nav.row{border-color:#7a3fc055!important}
@@ -1326,9 +1326,18 @@ header>nav.row{border-color:#7a3fc055!important}
 }
 html body #me form.sg label.yesl{justify-content:flex-start!important;text-align:left!important;width:100%!important;max-width:none!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;padding:0!important}
 html body #me form.sg label.yesl input{margin:0!important}
+#about .fx,#about [style*='opacity(']{filter:none!important}
 </style>
 
 
+
+<script id="aboutTab">{
+const pro=document.getElementById('pro'),view=document.createElement('div');view.id='about';view.className='view on';pro.before(view);
+const parts=[pro.querySelector('section.think'),pro.querySelector('#say')?.closest('section'),pro.querySelector('.net')];
+new Set(parts.filter(Boolean)).forEach(s=>{view.append(s);s.classList.add('in')});
+pro.classList.remove('on');
+const nudge=()=>[60,400,1200].forEach(t=>setTimeout(()=>dispatchEvent(new Event('scroll')),t));nudge();document.querySelector('header [data-v=about]').addEventListener('click',nudge);
+}</script>
 <!--P2START--><style>
 #me>*:not(:first-child):not(.p2){display:none!important}
 #me>section:first-child .down,#me>section:first-child .grid{display:none!important}
@@ -1907,7 +1916,7 @@ const press=b=>nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pr
 let wantShop=false;const old=pers.onclick;
 pers.onclick=e=>{wantShop=false;me.classList.remove('shopping');old?.call(pers,e)};
 res.onclick=()=>{old?.call(pers);setTimeout(()=>{me.classList.add('shopping');press(res);scrollTo({top:0,behavior:'instant'})},60)};
-nav.querySelector('[data-v=pro]').addEventListener('click',()=>{me.classList.remove('shopping');setTimeout(()=>res.setAttribute('aria-pressed','false'),60)});
+nav.querySelectorAll('[data-v=pro],[data-v=about]').forEach(t=>t.addEventListener('click',()=>{me.classList.remove('shopping');setTimeout(()=>res.setAttribute('aria-pressed','false'),60)}));
 d.querySelector('.p2tell').onclick=()=>document.querySelector('#f')?.closest('section').scrollIntoView({behavior:'smooth'});
 d.querySelector('.toletters').onclick=()=>{pers.click();setTimeout(()=>d.querySelector('#p2letters').scrollIntoView({behavior:'smooth'}),400)};
 }</script><!--P2END-->
