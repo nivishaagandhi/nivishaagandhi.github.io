@@ -1327,6 +1327,7 @@ header>nav.row{border-color:#7a3fc055!important}
 html body #me form.sg label.yesl{justify-content:flex-start!important;text-align:left!important;width:100%!important;max-width:none!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important;padding:0!important}
 html body #me form.sg label.yesl input{margin:0!important}
 </style>
+
 <!--P2START--><style>
 #me>*:not(:first-child):not(.p2){display:none!important}
 #me>section:first-child .down,#me>section:first-child .grid{display:none!important}
@@ -1875,8 +1876,9 @@ if(hero){hero.classList.add('p2hero');hero.innerHTML=`<p class="eyebrow">${L('<s
 me.querySelectorAll('form.sg').forEach(f=>f.onsubmit=e=>{e.preventDefault();const [m,c]=f.querySelectorAll('input'),st=f.querySelector('[role=status]'),de=document.documentElement.lang.startsWith('de');
 if(!m.value||!m.checkValidity()){st.textContent=de?'Bitte E-Mail eingeben.':'Please enter your e-mail.';return}
 if(!c.checked){st.textContent=de?'Bitte Häkchen setzen.':'Please tick the box.';return}
-const a=document.createElement('a');a.href='mailto:nivishaagandhi@gmail.com?subject='+encodeURIComponent(de?'Setz mich auf die Liste: What’s Next, Niv?':'Add me to What’s Next, Niv?')+'&body='+encodeURIComponent((de?'Ja, schick mir den Brief an: ':'Yes, send me the letter at: ')+m.value);a.click();
-st.textContent=de?'Deine E-Mail-App öffnet sich. Drück auf Senden, dann stehst du auf der Liste.':'Your email app should open. Press send and you’re on the list.'});
+const btn=f.querySelector('button');if(btn.disabled)return;btn.disabled=true;st.textContent=de?'Wird gesendet …':'Sending …';
+const fail=()=>{btn.disabled=false;st.textContent=de?'Das hat nicht geklappt. Bitte versuch es noch einmal oder schreib mir auf Instagram: @whatsnextniv':'That did not go through. Please try again, or message me on Instagram: @whatsnextniv'};
+fetch('https://formsubmit.co/ajax/nivishaagandhi@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:m.value,_subject:'New sign-up: What’s Next, Niv?',message:'Ticked: Yes, send me the letter.',_template:'table'})}).then(r=>r.json()).then(j=>{if(String(j.success)!=='true')return fail();btn.disabled=false;f.reset();st.textContent=de?'Danke, wir melden uns bei dir.':'Thank you, we’ll get back to you.'}).catch(fail)});
 const draw=d.querySelector('.draw'),face=draw.querySelector('.face');let last=-1,busy=false;
 draw.onclick=()=>{if(busy)return;busy=true;let i;do i=Math.floor(Math.random()*deckCards.length);while(i===last);last=i;draw.classList.add('turn');setTimeout(()=>{face.innerHTML=`<small>✦</small><strong>${L(...deckCards[i])}</strong>`;draw.classList.remove('turn');busy=false},280)};
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('lit')),{threshold:.6});d.querySelectorAll('.hl,.oops,.p2swap li').forEach(x=>seen.observe(x));
