@@ -2508,7 +2508,7 @@ view.innerHTML=`<div class="ab">
 </div>`;
 view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{document.querySelector('header [data-v="'+b.dataset.go+'"]').click();scrollTo(0,0)});
 document.getElementById('pro').before(view);
-addEventListener('load',()=>setTimeout(()=>{if(location.hash==='#about')document.querySelector('header [data-v=about]').click()},30));
+addEventListener('load',()=>setTimeout(()=>{if(!location.hash)document.querySelector('header [data-v=about]').click()},30));
 {const F=[['This is my corner of the internet: my work, my experiments and a community in the making.','Das ist meine Ecke im Internet: meine Arbeit, meine Experimente und eine Community, die gerade entsteht.'],['Here to work with me? Professional shows you what I build.','Du willst mit mir arbeiten? Unter Beruflich siehst du, was ich baue.'],['Here to grow? What’s Next starts with a letter and becomes a community.','Du willst wachsen? What’s Next beginnt mit einem Brief und wird zur Community.'],['Expect a book club, meditations, games and meetups. No pressure, EVER.','Freu dich auf Buchclub, Meditationen, Spiele und Treffen. NIEMALS Druck.'],['And Resources is where my notes will live, for you to take home.','Und unter Ressourcen wohnen bald meine Notizen, zum Mitnehmen.']];let n=0;const cup=view.querySelector('.ab-cup'),tea=view.querySelector('.tea'),out=view.querySelector('.ab-fact');
 cup.onclick=()=>{const f=F[n%F.length];n++;const k=(n-1)%F.length+1;tea.style.transform='translateY('+(108-k*20)+'px)';cup.classList.add('poured');
 out.innerHTML='<span class="en">'+f[0]+'</span><span class="de">'+f[1]+'</span>';out.classList.remove('pop');void out.offsetWidth;out.classList.add('pop')};}
